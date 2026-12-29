@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ReviewFlow by HyoLabs — Fixed-Interval Review Calendar for Obsidian</title>
+  <style>
+    :root {
+      --bg: #141312;
+      --surface: #1D1B19;
+      --surface-2: #24211E;
+      --border: #2E2A26;
+      --text: #F0ECE6;
+      --muted: #A8A095;
+      --dim: #6F685F;
+      --amber: #E6A23C;
+      --amber-soft: #F2C97D;
+      --sage: #6DA37F;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(20, 19, 18, 0.86);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px; gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 16px; }
+    .brand-dot {
+      width: 24px; height: 24px; border-radius: 7px;
+      background: linear-gradient(135deg, var(--amber), #C98225);
+      display: grid; place-items: center; color: #141312; font-size: 13px; font-weight: 900;
+    }
+    .brand span.sub { font-weight: 500; color: var(--muted); font-size: 13px; }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .lang-btn {
+      background: var(--surface); border: 1px solid var(--border);
+      color: var(--muted); border-radius: 999px; padding: 5px 11px;
+      font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .lang-btn.active { color: #141312; background: var(--amber-soft); border-color: var(--amber-soft); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 20px; border-radius: 10px; font-weight: 700; font-size: 14px;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      transition: transform 0.15s, border-color 0.15s; cursor: pointer;
+    }
+    .btn:hover { transform: translateY(-1px); border-color: var(--muted); }
+    .btn-primary { background: var(--amber); border-color: var(--amber); color: #141312; }
+    .btn-primary:hover { background: var(--amber-soft); border-color: var(--amber-soft); }
+
+    .hero { padding: 72px 0 44px; text-align: center; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 14px; border-radius: 999px;
+      background: rgba(230, 162, 60, 0.14); border: 1px solid rgba(230, 162, 60, 0.35);
+      color: var(--amber-soft); font-size: 12.5px; font-weight: 700; margin-bottom: 20px;
+    }
+    h1 {
+      font-size: clamp(32px, 5vw, 52px); line-height: 1.18; letter-spacing: -0.025em;
+      font-weight: 800; max-width: 780px; margin: 0 auto 18px;
+    }
+    h1 em { font-style: normal; color: var(--amber); }
+    .lead {
+      font-size: clamp(15px, 2vw, 18px); color: var(--muted);
+      max-width: 620px; margin: 0 auto 30px;
+    }
+    .hero-cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 14px; }
+    .hero-meta { font-size: 12.5px; color: var(--dim); }
+    .preview {
+      margin: 40px auto 0; border-radius: 18px; overflow: hidden;
+      border: 1px solid var(--border); background: var(--surface);
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.45);
+    }
+    .preview img { display: block; width: 100%; height: auto; }
+
+    section { padding: 64px 0; border-top: 1px solid rgba(46, 42, 38, 0.65); }
+    h2 { font-size: clamp(24px, 3.2vw, 32px); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 10px; text-align: center; }
+    .sec-sub { text-align: center; color: var(--muted); font-size: 15px; margin-bottom: 36px; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 24px;
+    }
+    .card-icon { font-size: 24px; margin-bottom: 12px; }
+    .card h3 { font-size: 17px; font-weight: 700; margin-bottom: 8px; }
+    .card p { font-size: 14px; color: var(--muted); }
+
+    .price-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 20px; padding: 30px; display: flex; flex-direction: column; gap: 18px;
+    }
+    .price-card.featured {
+      border-color: rgba(230, 162, 60, 0.55);
+      box-shadow: 0 0 0 1px rgba(230, 162, 60, 0.16);
+      background: linear-gradient(180deg, rgba(230, 162, 60, 0.06), var(--surface) 40%);
+    }
+    .price-tag { display: flex; align-items: baseline; gap: 10px; }
+    .price-num { font-size: 36px; font-weight: 800; letter-spacing: -0.03em; }
+    .price-old { font-size: 15px; color: var(--dim); text-decoration: line-through; }
+    .price-note { font-size: 12.5px; color: var(--amber-soft); font-weight: 600; }
+    ul.feat { list-style: none; display: flex; flex-direction: column; gap: 9px; font-size: 14px; }
+    ul.feat li { display: flex; gap: 9px; align-items: flex-start; }
+    ul.feat li::before { content: "✓"; color: var(--sage); font-weight: 800; }
+    ul.feat li.off { color: var(--dim); }
+    ul.feat li.off::before { content: "–"; color: var(--dim); }
+
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .step-num {
+      display: inline-grid; place-items: center; width: 28px; height: 28px;
+      border-radius: 999px; background: rgba(230, 162, 60, 0.16); color: var(--amber-soft);
+      font-weight: 800; font-size: 13px; margin-bottom: 10px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border); padding: 36px 0 48px;
+      color: var(--dim); font-size: 13px;
+    }
+    .foot-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .foot-links { display: flex; gap: 18px; }
+    .foot-links a:hover { color: var(--text); }
+
+    [data-lang] { display: none !important; }
+    body.lang-ko span[data-lang="ko"], body.lang-en span[data-lang="en"] { display: inline !important; }
+    body.lang-ko div[data-lang="ko"], body.lang-en div[data-lang="en"],
+    body.lang-ko p[data-lang="ko"], body.lang-en p[data-lang="en"],
+    body.lang-ko h1[data-lang="ko"], body.lang-en h1[data-lang="en"],
+    body.lang-ko h2[data-lang="ko"], body.lang-en h2[data-lang="en"],
+    body.lang-ko h3[data-lang="ko"], body.lang-en h3[data-lang="en"] { display: block !important; }
+    body.lang-ko ul[data-lang="ko"], body.lang-en ul[data-lang="en"] { display: flex !important; }
+
+    @media (max-width: 780px) {
+      .grid-3, .grid-2, .steps { grid-template-columns: 1fr; }
+      .hero { padding-top: 48px; }
+    }
+  </style>
+</head>
+<body class="lang-ko">
+  <header>
+    <div class="wrap nav">
+      <div class="brand">
+        <div class="brand-dot">R</div>
+        <span>ReviewFlow</span>
+        <span class="sub">by HyoLabs</span>
+      </div>
+      <div class="nav-actions">
+        <button class="lang-btn active" id="btn-ko" onclick="setLang('ko')">KO</button>
+        <button class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
+        <a class="btn btn-primary" href="#pricing">
+          <span data-lang="ko">Pro 시작하기</span>
+          <span data-lang="en">Get Pro</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="hero">
+      <div class="pill">
+        <span data-lang="ko">v1.0.0 출시 · Obsidian 공식 API · Mac (Apple Silicon·Intel) / Windows / Linux / iOS / iPadOS / Android</span>
+        <span data-lang="en">v1.0.0 Launch · Official Obsidian API · Mac (Apple Silicon &amp; Intel) / Windows / Linux / iOS / iPadOS / Android</span>
+      </div>
+      <h1 data-lang="ko">노트만 쓰면 알아서 돌아가는<br/><em>1·3·7·15·30일</em> 복습 캘린더</h1>
+      <h1 data-lang="en">Write your notes. Let <em>1·3·7·15·30-day</em> reviews run themselves.</h1>
+      <p class="lead" data-lang="ko">
+        에빙하우스 망각곡선 기반 고정 주기 복습을 옵시디언 안에서 가장 깔끔하게.<br/>
+        자격증, 공시, 어학, 전공 공부까지 템플릿 없이 바로 시작하세요.
+      </p>
+      <p class="lead" data-lang="en">
+        Fixed-interval Ebbinghaus spaced repetition built natively for Obsidian.
+        Works with any subject and any note filename — zero templates required.
+      </p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#pricing">
+          <span data-lang="ko">얼리버드 $7 평생권 (~2027.01.31)</span>
+          <span data-lang="en">Early-Bird $7 Lifetime (~Jan 31, 2027)</span>
+        </a>
+        <a class="btn" href="#features">
+          <span data-lang="ko">핵심 기능 보기</span>
+          <span data-lang="en">Explore Features</span>
+        </a>
+      </div>
+      <div class="hero-meta">
+        <span data-lang="ko">구독 없음 · 오프라인 로컬 저장 · 한국어 / English / 日本語 / 简体中文 / 繁體中文</span>
+        <span data-lang="en">No subscription · Local-first privacy · KO / EN / JA / ZH-CN / ZH-TW</span>
+      </div>
+      <div class="preview">
+        <img src="preview.png" alt="ReviewFlow Warm Slate & Amber UI Preview" />
+      </div>
+    </div>
+
+    <section id="features">
+      <h2 data-lang="ko">복습을 ‘관리’하느라 지치지 않도록</h2>
+      <h2 data-lang="en">Stop managing reviews. Just study.</h2>
+      <p class="sec-sub" data-lang="ko">파일 이름을 억지로 바꿀 필요 없이, 있는 노트 그대로 3단계 자동 인식해요.</p>
+      <p class="sec-sub" data-lang="en">3-tier date recognition works right out of the box with existing vaults.</p>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-icon">🗓️</div>
+          <h3 data-lang="ko">3단계 자동 날짜 인식</h3>
+          <h3 data-lang="en">3-Tier Date Detection</h3>
+          <p data-lang="ko">노트 속성(date) → 파일명 날짜(YYYY-MM-DD 등) → 생성일(ctime) 순으로 자동 감지. 버튼 하나로 아무 노트나 오늘부터 복습 시작!</p>
+          <p data-lang="en">Checks frontmatter date, filename dates, or file creation date automatically. Start reviewing any note in one click.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🧭</div>
+          <h3 data-lang="ko">진도 큐 & 주별 현황</h3>
+          <h3 data-lang="en">Study Queue & Weekly View</h3>
+          <p data-lang="ko">하루 쉬어도 날짜 고칠 필요 없어요. 버튼 한 번으로 다음 진도 노트가 오늘 날짜로 생성되고, 주별 완료/남은 진도가 한눈에!</p>
+          <p data-lang="en">Skip a day without shifting dates. Spawn today’s next lesson in one click and track weekly progress effortlessly.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🛡️</div>
+          <h3 data-lang="ko">원본 노트 100% 보호</h3>
+          <h3 data-lang="en">Safe, Non-Destructive</h3>
+          <p data-lang="ko">외부 의존성 0개, 순수 공식 API만 사용. 노트 본문을 덮어쓰거나 삭제하지 않고 체크박스와 복습 속성만 안전하게 기록해요.</p>
+          <p data-lang="en">Zero external dependencies, official API only. Never overwrites your note body — only updates review properties safely.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <h2 data-lang="ko">심플한 가격, 평생 소장</h2>
+      <h2 data-lang="en">Simple one-time pricing. Yours forever.</h2>
+      <p class="sec-sub" data-lang="ko">무료판은 기간 제한 없이 계속 쓸 수 있어요 (최근 14일 복습 기록만 표시). 더 필요할 때 한 번만 결제하세요!</p>
+      <p class="sec-sub" data-lang="en">Free stays free forever (shows your most recent 14 days of reviews). Upgrade once whenever you need more.</p>
+      <div class="grid-2">
+        <div class="price-card">
+          <div>
+            <h3>Free</h3>
+            <div class="price-tag">
+              <span class="price-num">₩0</span>
+            </div>
+            <p style="font-size:13px;color:var(--muted)" data-lang="ko">핵심 복습 캘린더 찍먹용</p>
+            <p style="font-size:13px;color:var(--muted)" data-lang="en">Try the core calendar workflow</p>
+          </div>
+          <ul class="feat" data-lang="ko">
+            <li>고정 주기 복습 캘린더 (1·3·7·15·30일 커스텀)</li>
+            <li>과목 트랙 1개 + 최근 14일 복습 표시</li>
+            <li>진도 큐 상위 3개 체험</li>
+            <li>밀린 복습 1건씩 이동 · 5개 언어 · 모바일</li>
+            <li class="off">과목 무제한 · 기간 제한 해제</li>
+            <li class="off">주별 현황 팝업 · 실시간 미완료 양방향 체크</li>
+            <li class="off">제목 자동 형광펜 · 일괄 이동/정렬</li>
+          </ul>
+          <ul class="feat" data-lang="en">
+            <li>Fixed-interval calendar (custom 1·3·7·15·30 days)</li>
+            <li>1 subject track + recent 14-day window</li>
+            <li>First 3 Study Queue items</li>
+            <li>1-by-1 snooze · 5 languages · Mobile ready</li>
+            <li class="off">Unlimited subjects & full history</li>
+            <li class="off">Weekly progress modal & 2-way task sync</li>
+            <li class="off">Auto-highlighted headings & bulk sort/move</li>
+          </ul>
+          <a class="btn" href="#install">
+            <span data-lang="ko">무료로 시작</span>
+            <span data-lang="en">Start Free</span>
+          </a>
+        </div>
+
+        <div class="price-card featured">
+          <div>
+            <h3>ReviewFlow Pro</h3>
+            <div class="price-tag">
+              <span class="price-num">$7</span>
+              <span class="price-old">$12</span>
+            </div>
+            <div class="price-note" data-lang="ko">런칭 얼리버드 (~2027.01.31까지) · Gumroad 일회성 평생 라이선스 · 결제 즉시 라이선스 키 자동 발급</div>
+            <div class="price-note" data-lang="en">Launch early-bird (until Jan 31, 2027) · One-time lifetime license on Gumroad · Instant automatic license key delivery</div>
+            <p style="font-size:12.5px;color:var(--muted);margin-top:8px;" data-lang="ko">한국 결제(Latpeed) 얼리버드 ₩9,900 / 정가 ₩14,900 — 승인 심사 중이라 곧 연결됩니다. 그동안 Gumroad에서 $7로 바로 구매할 수 있어요.</p>
+            <p style="font-size:12.5px;color:var(--muted);margin-top:8px;" data-lang="en">Korean checkout via Latpeed (₩9,900 early-bird / ₩14,900 regular) is under approval and will be linked shortly. Until then, buy instantly on Gumroad for $7.</p>
+          </div>
+          <ul class="feat" data-lang="ko">
+            <li>무료판의 모든 기능 포함</li>
+            <li>과목 트랙 무제한 추가 (어학·자격증·전공·독서)</li>
+            <li>복습 기록 기간 제한 완전 해제</li>
+            <li>진도 큐 무제한 + 주별 현황 팝업 (공부 N주차)</li>
+            <li>실시간 미완료 할 일 원본 노트 양방향 체크</li>
+            <li>제목 자동 형광펜 (Highlightr 호환 + 색상 설정)</li>
+            <li>밀린 복습 일괄 오늘로 + 5종 정렬</li>
+          </ul>
+          <ul class="feat" data-lang="en">
+            <li>Everything in Free</li>
+            <li>Unlimited subject tracks</li>
+            <li>Full unlimited review history</li>
+            <li>Unlimited Study Queue + Weekly Progress modal</li>
+            <li>Live 2-way pending task sync to original notes</li>
+            <li>Auto-highlighted headings (Highlightr compatible)</li>
+            <li>Bulk Move All to Today + 5-way sorting</li>
+          </ul>
+          <!-- Live Gumroad checkout. Korean Latpeed checkout is under approval — add its URL once live; do not invent one. -->
+          <a class="btn btn-primary" href="https://hyolabs.gumroad.com/l/reviewflow-pro" target="_blank" rel="noopener">
+            <span data-lang="ko">Gumroad에서 구매 — $7 (즉시 키 발급)</span>
+            <span data-lang="en">Buy on Gumroad — $7 (Instant Key Delivery)</span>
+          </a>
+          <p style="font-size:12px;color:var(--dim);text-align:center;" data-lang="ko">한국 Latpeed 결제(₩9,900 얼리버드)는 승인 심사 중이라 곧 이 버튼이 연결됩니다.</p>
+          <p style="font-size:12px;color:var(--dim);text-align:center;" data-lang="en">Korean Latpeed checkout (₩9,900 early-bird) is under approval and will be linked here shortly.</p>
+        </div>
+      </div>
+      <p style="margin-top:18px;text-align:center;font-size:12.5px;color:var(--dim);line-height:1.6;" data-lang="ko">
+        ※ 안내(전자상거래법 제17조): 본 상품은 결제 완료 즉시 디지털 파일/라이선스 키가 제공되는 디지털 콘텐츠로, 제공 개시 후 단순 변심에 의한 청약철회(환불)는 불가합니다.<br/>
+        파일 손상·미전달·기능상 결함·설명 불일치가 있는 경우 고객 문의 창구를 통해 정상 파일 재전달 또는 관련 법령에 따라 조치해 드립니다. · 고객 문의: hyolabs.official@outlook.com
+      </p>
+      <p style="margin-top:18px;text-align:center;font-size:12.5px;color:var(--dim);line-height:1.6;" data-lang="en">
+        Notice: ReviewFlow Pro is a digital product delivered immediately after checkout. Once delivered, orders are non-refundable for change of mind.<br/>
+        If you experience a damaged file, failed delivery, or defect, please contact support for a replacement or resolution under applicable law. · Support: hyolabs.official@outlook.com
+      </p>
+    </section>
+
+    <section id="install">
+      <h2 data-lang="ko">30초 설치 &amp; 자동 키 발급</h2>
+      <h2 data-lang="en">Install in 30 seconds</h2>
+      <p class="sec-sub" data-lang="ko">Gumroad 결제 즉시 이메일로 라이선스 키가 자동 발송됩니다. (한국 Latpeed 결제는 승인 후 연결 예정)</p>
+      <p class="sec-sub" data-lang="en">License keys are delivered automatically right after Gumroad checkout. (Korean Latpeed checkout will be linked after approval.)</p>
+      <div class="steps">
+        <div class="card">
+          <div class="step-num">1</div>
+          <h3 data-lang="ko">플러그인 설치</h3>
+          <h3 data-lang="en">Install Plugin</h3>
+          <p data-lang="ko">Obsidian 커뮤니티 플러그인 검색(또는 ZIP 압축 해제)으로 ReviewFlow를 설치하고 활성화해요. Mac(Apple Silicon·Intel), Windows, Linux, iOS, iPadOS, Android 모두 지원해요.</p>
+          <p data-lang="en">Install ReviewFlow via Obsidian Community Plugins (or extract the release ZIP into your plugins folder). Works on Mac (Apple Silicon &amp; Intel), Windows, Linux, iOS, iPadOS and Android.</p>
+        </div>
+        <div class="card">
+          <div class="step-num">2</div>
+          <h3 data-lang="ko">과목 폴더 선택</h3>
+          <h3 data-lang="en">Pick Your Folder</h3>
+          <p data-lang="ko">온보딩 화면에서 공부 노트 폴더만 하나 고르면 끝! 기존 노트도 바로 캘린더에 올라와요.</p>
+          <p data-lang="en">Pick a folder in the onboarding screen. Your existing notes appear right away.</p>
+        </div>
+        <div class="card">
+          <div class="step-num">3</div>
+          <h3 data-lang="ko">Pro 키 입력</h3>
+          <h3 data-lang="en">Activate Pro Key</h3>
+          <p data-lang="ko">Gumroad 영수증 이메일로 받은 XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX 형식의 키를 설정 화면에 붙여 넣고 활성화를 누르면 모든 Pro 기능이 즉시 열려요.</p>
+          <p data-lang="en">Paste the XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX license key from your Gumroad receipt email in Settings and click Activate to unlock every Pro feature instantly.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot-row">
+      <div>© 2026 HyoLabs · ReviewFlow</div>
+      <div class="foot-links">
+        <a href="mailto:hyolabs.official@outlook.com">hyolabs.official@outlook.com</a>
+        <a href="https://github.com/HyoLabs/reviewflow/issues" target="_blank" rel="noopener">
+          <span data-lang="ko">버그 신고 · 피드백</span>
+          <span data-lang="en">Report Bug / Feedback</span>
+        </a>
+        <a href="https://github.com/HyoLabs/reviewflow" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function setLang(l) {
+      document.body.className = "lang-" + l;
+      document.getElementById("btn-ko").classList.toggle("active", l === "ko");
+      document.getElementById("btn-en").classList.toggle("active", l === "en");
+      document.documentElement.lang = l;
+    }
+  </script>
+</body>
+</html>
