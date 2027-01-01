@@ -1,0 +1,2731 @@
+/* ==========================================================================
+   ReviewFlow v1.0.0 — HyoLabs
+   Theme: "Warm Slate & Amber"
+   Warm slate surfaces + amber gold accent + muted sage for done + soft terracotta for overdue.
+   No purple, no neon. Full Dark (default) and Light (.theme-light) support.
+   ========================================================================== */
+
+.rf-root,
+.rf-weekly-modal,
+.rf-track-modal,
+.rf-bulk-modal,
+.rf-confirm-modal,
+.rf-pro-modal {
+  --rf-bg: #141312;
+  --rf-card: #1D1B19;
+  --rf-card-hover: #24211E;
+  --rf-border: #2E2A26;
+  --rf-border-strong: #3D3833;
+  --rf-amber: #E6A23C;
+  --rf-sand: #F2C97D;
+  --rf-sage: #6DA37F;
+  --rf-terracotta: #D97766;
+  --rf-text: #F0ECE6;
+  --rf-muted: #A8A095;
+  --rf-dim: #6F685F;
+  --rf-on-accent: #141312;
+  --rf-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  --rf-radius: 10px;
+  --rf-radius-sm: 7px;
+  --rf-font: var(--font-interface, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+}
+
+/* --------------------------------------------------------------------------
+   Light theme overrides — crisp paper + warm amber
+   -------------------------------------------------------------------------- */
+.theme-light .rf-root,
+.theme-light .rf-weekly-modal,
+.theme-light .rf-track-modal,
+.theme-light .rf-bulk-modal,
+.theme-light .rf-confirm-modal,
+.theme-light .rf-pro-modal {
+  --rf-bg: #F6F2EA;
+  --rf-card: #FFFFFF;
+  --rf-card-hover: #FBF7F0;
+  --rf-border: #E4DACB;
+  --rf-border-strong: #D3C5B0;
+  --rf-amber: #C9821E;
+  --rf-sand: #B9812B;
+  --rf-sage: #4E8660;
+  --rf-terracotta: #C25D4D;
+  --rf-text: #221F1B;
+  --rf-muted: #6E6559;
+  --rf-dim: #9A9084;
+  --rf-on-accent: #FFFFFF;
+  --rf-shadow: 0 10px 28px rgba(60, 45, 20, 0.14);
+}
+
+/* --------------------------------------------------------------------------
+   Root layout
+   -------------------------------------------------------------------------- */
+.rf-root {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: 100%;
+  padding: 14px 16px 14px;
+  overflow: hidden;
+  background: var(--rf-bg);
+  color: var(--rf-text);
+  font-family: var(--rf-font);
+  box-sizing: border-box;
+}
+
+.rf-root *,
+.rf-weekly-modal *,
+.rf-track-modal *,
+.rf-bulk-modal *,
+.rf-confirm-modal *,
+.rf-pro-modal * {
+  box-sizing: border-box;
+}
+
+.rf-root button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* --------------------------------------------------------------------------
+   Top bar
+   -------------------------------------------------------------------------- */
+.rf-topbar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.rf-brand {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--rf-amber);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  user-select: none;
+}
+
+.rf-brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: rgba(230, 162, 60, 0.14);
+  border: 1px solid rgba(230, 162, 60, 0.28);
+}
+
+.rf-brand-name {
+  font-size: 13px;
+  color: var(--rf-text);
+}
+
+.rf-month-block {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+}
+
+.rf-year {
+  font-size: 11.5px;
+  color: var(--rf-dim);
+  letter-spacing: 0.06em;
+}
+
+.rf-month {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 700;
+  color: var(--rf-text);
+  line-height: 1.1;
+}
+
+.rf-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.rf-nav-btn {
+  min-width: 28px;
+  height: 28px;
+  padding: 0 8px;
+  border-radius: var(--rf-radius-sm);
+  border: 1px solid var(--rf-border);
+  background: var(--rf-card);
+  color: var(--rf-text);
+  font-size: 13px;
+  line-height: 1;
+  transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+
+.rf-nav-btn:hover {
+  background: var(--rf-card-hover);
+  border-color: var(--rf-amber);
+}
+
+.rf-nav-today {
+  color: var(--rf-amber);
+  font-weight: 600;
+}
+
+.rf-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.rf-top-btn {
+  height: 28px;
+  padding: 0 11px;
+  border-radius: var(--rf-radius-sm);
+  border: 1px solid rgba(230, 162, 60, 0.45);
+  background: rgba(230, 162, 60, 0.12);
+  color: var(--rf-amber);
+  font-size: 12.5px;
+  font-weight: 600;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+
+.rf-top-btn:hover {
+  background: var(--rf-amber);
+  color: var(--rf-on-accent);
+}
+
+.rf-plan-chip {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 9px;
+  border-radius: 999px;
+  border: 1px solid var(--rf-border);
+  background: var(--rf-card);
+  color: var(--rf-muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.rf-plan-chip.is-pro {
+  border-color: rgba(230, 162, 60, 0.5);
+  background: rgba(230, 162, 60, 0.16);
+  color: var(--rf-amber);
+}
+
+.rf-pro-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(230, 162, 60, 0.55);
+  background: linear-gradient(180deg, rgba(230, 162, 60, 0.24), rgba(230, 162, 60, 0.12));
+  color: var(--rf-sand);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease, transform 0.12s ease;
+}
+
+.rf-pro-chip:hover {
+  background: var(--rf-amber);
+  border-color: var(--rf-amber);
+  color: var(--rf-on-accent);
+  transform: translateY(-1px);
+}
+
+/* --------------------------------------------------------------------------
+   Tabs
+   -------------------------------------------------------------------------- */
+.rf-tab-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.rf-tab-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--rf-border);
+  background: var(--rf-card);
+  color: var(--rf-muted);
+  font-size: 13px;
+  font-weight: 600;
+  transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+
+.rf-tab-pill:hover {
+  border-color: var(--rf-border-strong);
+  color: var(--rf-text);
+}
+
+.rf-tab-pill.is-active {
+  background: var(--rf-amber);
+  border-color: var(--rf-amber);
+  color: var(--rf-on-accent);
+}
+
+.rf-tab-pill.is-active .rf-tab-dot {
+  box-shadow: 0 0 0 1.5px rgba(20, 19, 18, 0.35);
+}
+
+.rf-tab-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex: 0 0 auto;
+}
+
+.rf-tab-add {
+  border-style: dashed;
+  color: var(--rf-muted);
+}
+
+.rf-lock {
+  display: inline-flex;
+  align-items: center;
+  opacity: 0.85;
+  margin-right: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   Main two-pane layout
+   -------------------------------------------------------------------------- */
+.rf-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(290px, 1fr);
+  gap: 14px;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.rf-cal-pane {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+}
+
+.rf-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  margin-bottom: 4px;
+}
+
+.rf-weekdays > div {
+  text-align: center;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--rf-dim);
+  padding: 2px 0;
+  letter-spacing: 0.03em;
+}
+
+.rf-weekdays > div.rf-wk-sun {
+  color: var(--rf-terracotta);
+}
+
+.rf-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.rf-cell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-height: 62px;
+  padding: 4px 4px 3px;
+  border-radius: 9px;
+  border: 1px solid var(--rf-border);
+  background: var(--rf-card);
+  overflow: hidden;
+  cursor: pointer;
+  transition: background 0.12s ease, border-color 0.12s ease;
+}
+
+.rf-cell:hover {
+  background: var(--rf-card-hover);
+  border-color: var(--rf-border-strong);
+}
+
+.rf-cell.is-outside {
+  background: transparent;
+  border-color: transparent;
+  cursor: default;
+  opacity: 0.35;
+}
+
+.rf-cell.is-today {
+  border-color: var(--rf-amber);
+  box-shadow: inset 0 0 0 1px var(--rf-amber), 0 0 0 1px rgba(230, 162, 60, 0.18);
+}
+
+.rf-cell.is-selected:not(.is-today) {
+  border-color: var(--rf-sand);
+  background: var(--rf-card-hover);
+}
+
+.rf-day-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.rf-day-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 3px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--rf-muted);
+}
+
+.rf-day-sun {
+  color: var(--rf-terracotta);
+}
+
+.rf-day-sat {
+  color: var(--rf-amber);
+}
+
+.rf-cell.is-today .rf-day-num {
+  background: var(--rf-amber);
+  color: var(--rf-on-accent);
+}
+
+.rf-entries {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  overflow: hidden;
+}
+
+.rf-entry {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 16px;
+  padding: 1px 3px 1px 2px;
+  border-radius: 4px;
+  font-size: 11px;
+  line-height: 1.25;
+  color: var(--rf-text);
+  background: rgba(255, 255, 255, 0.03);
+  cursor: pointer;
+}
+
+.rf-entry:hover {
+  background: rgba(230, 162, 60, 0.16);
+}
+
+.rf-entry-bar {
+  flex: 0 0 auto;
+  width: 3px;
+  align-self: stretch;
+  border-radius: 2px;
+  background: var(--rf-amber);
+}
+
+.rf-entry-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* r6: a completed review entry is grey + struck through on the label text only,
+   so the left colour bar (rf-entry-bar) stays intact. */
+.rf-entry.is-done .rf-entry-label {
+  color: var(--rf-muted);
+  text-decoration: line-through;
+  text-decoration-thickness: 1.2px;
+  text-decoration-color: currentColor;
+  text-decoration-skip-ink: none;
+}
+
+.rf-entry.is-past .rf-entry-label {
+  color: var(--rf-terracotta);
+}
+
+.rf-more {
+  font-size: 10.5px;
+  color: var(--rf-dim);
+  padding-left: 4px;
+}
+
+/* --------------------------------------------------------------------------
+   Side pane
+   -------------------------------------------------------------------------- */
+.rf-side-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+  min-width: 0;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.rf-side-pane > * {
+  flex: 0 0 auto;
+}
+
+.rf-history-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: var(--rf-radius-sm);
+  border: 1px solid var(--rf-border);
+  border-left: 3px solid var(--rf-amber);
+  background: rgba(230, 162, 60, 0.08);
+  font-size: 12px;
+  color: var(--rf-muted);
+}
+
+.rf-banner-text {
+  flex: 1 1 auto;
+  line-height: 1.4;
+}
+
+.rf-banner-cta {
+  flex: 0 0 auto;
+  border: 1px solid var(--rf-amber);
+  background: transparent;
+  color: var(--rf-amber);
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.rf-banner-cta:hover {
+  background: var(--rf-amber);
+  color: var(--rf-on-accent);
+}
+
+.rf-side-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.rf-today-pill {
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(230, 162, 60, 0.45);
+  background: rgba(230, 162, 60, 0.14);
+  color: var(--rf-amber);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.rf-today-pill.is-muted {
+  border-color: var(--rf-border);
+  background: var(--rf-card);
+  color: var(--rf-muted);
+}
+
+.rf-side-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.rf-mini-btn {
+  height: 26px;
+  padding: 0 10px;
+  border-radius: var(--rf-radius-sm);
+  border: 1px solid var(--rf-border);
+  background: var(--rf-card);
+  color: var(--rf-muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.rf-mini-btn:hover,
+.rf-mini-btn.is-active {
+  border-color: var(--rf-amber);
+  color: var(--rf-amber);
+}
+
+/* --------------------------------------------------------------------------
+   Queue box
+   -------------------------------------------------------------------------- */
+.rf-queue-box,
+.rf-carry-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border-radius: var(--rf-radius);
+  border: 1px solid var(--rf-border);
+  background: var(--rf-card);
+}
+
+.rf-queue-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.rf-queue-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--rf-muted);
+  letter-spacing: 0.02em;
+}
+
+.rf-queue-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.rf-queue-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  border: none;
+  background: transparent;
+  padding: 0;
+  color: var(--rf-amber);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.rf-queue-link:hover {
+  text-decoration: underline;
+}
+
+.rf-queue-link.rf-bulk-add-btn {
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--rf-border-strong);
+  background: transparent;
+  line-height: 1.4;
+}
+
+.rf-queue-link.rf-bulk-add-btn:hover {
+  text-decoration: none;
+  border-color: var(--rf-amber);
+  background: var(--rf-card-hover);
+}
+
+.rf-queue-next {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--rf-text);
+  line-height: 1.35;
+  word-break: break-word;
+}
+
+.rf-queue-empty,
+.rf-queue-loading {
+  font-size: 12px;
+  color: var(--rf-muted);
+  line-height: 1.4;
+}
+
+.rf-queue-start-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  padding: 6px 12px;
+  border-radius: var(--rf-radius-sm);
+  border: none;
+  background: var(--rf-amber);
+  color: var(--rf-on-accent);
+  font-size: 13px;
+  font-weight: 700;
+  transition: filter 0.12s ease;
+}
+
+.rf-queue-start-btn:hover {
+  filter: brightness(1.08);
+}
+
+.rf-queue-start-btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.rf-queue-trial {
+  font-size: 11.5px;
+  color: var(--rf-dim);
+}
+
+.rf-queue-trial.is-full {
+  color: var(--rf-terracotta);
+}
+
+.rf-pro-hint {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  color: var(--rf-dim);
+  border-top: 1px dashed var(--rf-border);
+  padding-top: 6px;
+}
+
+.rf-wk-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 100%;
+  padding: 6px 8px;
+  border-radius: var(--rf-radius-sm);
+  border: 1px solid var(--rf-border);
+  background: transparent;
+  text-align: left;
+}
+
+.rf-wk-progress:hover {
+  border-color: var(--rf-amber);
+}
+
+.rf-wk-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.rf-wk-text {
+  font-size: 12px;
+  color: var(--rf-muted);
+}
+
+.rf-wk-more {
+  color: var(--rf-amber);
+  font-size: 12px;
+}
+
+.rf-wk-bar {
+  height: 5px;
+  border-radius: 999px;
+  background: var(--rf-border);
+  overflow: hidden;
+}
+
+.rf-wk-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--rf-amber);
+  transition: width 0.2s ease;
+}
+
+.rf-wk-fill.is-done {
+  background: var(--rf-sage);
+}
+
+/* --------------------------------------------------------------------------
+   Pending (live) checklist
+   -------------------------------------------------------------------------- */
+.rf-carry-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 2px 0;
+}
+
+.rf-carry-check {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  border-radius: 5px;
+  border: 1.5px solid var(--rf-border-strong);
+  background: transparent;
+  color: transparent;
+  padding: 0;
+  transition: background 0.12s ease, border-color 0.12s ease;
+}
+
+/* Unchecked = clean empty rounded square. Hover only tints it — no check mark. */
+.rf-carry-check:hover {
+  background: rgba(109, 163, 127, 0.16);
+  border-color: var(--rf-sage);
+}
+
+.rf-carry-check svg {
+  display: none;
+}
+
+.rf-carry-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: 100%;
+  display: block;
+  align-items: flex-start;
+  justify-content: flex-start;
+  height: auto;
+  margin: 0;
+  border: none;
+  background: transparent;
+  padding: 0;
+  text-align: left !important;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  color: var(--rf-text);
+  font-size: 12.5px;
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+.rf-carry-text:hover {
+  color: var(--rf-amber);
+  background: transparent;
+}
+
+/* --------------------------------------------------------------------------
+   Sections and review cards
+   -------------------------------------------------------------------------- */
+.rf-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.rf-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.rf-section-title {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--rf-text);
+}
+
+.rf-cat-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--rf-muted);
+  letter-spacing: 0.02em;
+}
+
+.rf-cat-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--rf-amber);
+}
+
+.rf-cat-dot.is-overdue {
+  background: var(--rf-terracotta);
+}
+
+.rf-card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.rf-empty {
+  padding: 14px 12px;
+  border-radius: var(--rf-radius-sm);
+  border: 1px dashed var(--rf-border);
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--rf-muted);
+}
+
+.rf-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 11px;
+  border-radius: var(--rf-radius);
+  border: 1px solid var(--rf-border);
+  border-left: 3px solid var(--rf-border-strong);
+  background: var(--rf-card);
+  transition: border-color 0.12s ease, background 0.12s ease;
+}
+
+.rf-card:hover {
+  background: var(--rf-card-hover);
+}
+
+.rf-card.is-highlighted {
+  border-color: var(--rf-amber);
+  box-shadow: 0 0 0 1px rgba(230, 162, 60, 0.25);
+}
+
+.rf-card.is-overdue {
+  border-left-color: var(--rf-terracotta);
+}
+
+.rf-card.is-done {
+  border-left-color: var(--rf-sage);
+}
+
+.rf-check-box {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  margin-top: 1px;
+  border-radius: 6px;
+  border: 1.5px solid var(--rf-border-strong);
+  background: transparent;
+  color: transparent;
+  padding: 0;
+  transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+
+/* The check mark is hidden until the card is actually done. */
+.rf-check-box .rf-check-mark {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+}
+
+.rf-check-box .rf-check-mark svg {
+  display: block;
+  stroke: currentColor;
+}
+
+.rf-check-box:hover {
+  border-color: var(--rf-sage);
+  background: rgba(109, 163, 127, 0.14);
+}
+
+.rf-check-box.is-checked,
+.rf-check-box.is-checked:hover {
+  border-color: var(--rf-sage);
+  background: var(--rf-sage);
+  color: var(--rf-on-accent);
+}
+
+.rf-check-box.is-checked .rf-check-mark {
+  display: inline-flex;
+}
+
+.rf-card-body {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.rf-card-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.rf-card-title-wrap {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+/* r5: two clean lines — muted date on top, bold title below */
+.rf-card-date {
+  font-size: 11px;
+  line-height: 1.3;
+  font-weight: 500;
+  color: var(--rf-muted);
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.rf-card-title-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.rf-card-track-dot {
+  flex: 0 0 auto;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.rf-card-title {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--rf-text);
+  word-break: break-word;
+  line-height: 1.35;
+}
+
+.rf-card.is-done .rf-card-title {
+  color: var(--rf-muted);
+}
+
+.rf-card-track-name {
+  flex: 0 0 auto;
+  padding: 1px 6px;
+  border-radius: 999px;
+  border: 1px solid var(--rf-border);
+  font-size: 11.5px;
+  color: var(--rf-muted);
+  white-space: nowrap;
+}
+
+.rf-step-pill {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  height: 19px;
+  padding: 0 7px;
+  border-radius: 999px;
+  border: 1px solid rgba(230, 162, 60, 0.35);
+  background: rgba(230, 162, 60, 0.1);
+  color: var(--rf-amber);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.rf-step-pill.is-late {
+  border-color: rgba(217, 119, 102, 0.45);
+  background: rgba(217, 119, 102, 0.12);
+  color: var(--rf-terracotta);
+}
+
+.rf-late-pill {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  height: 19px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: rgba(217, 119, 102, 0.16);
+  color: var(--rf-terracotta);
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.rf-segments {
+  display: grid;
+  gap: 3px;
+  width: 100%;
+}
+
+.rf-seg {
+  height: 4px;
+  border-radius: 999px;
+  background: var(--rf-border);
+}
+
+.rf-seg.is-filled {
+  background: var(--rf-amber);
+}
+
+.rf-card.is-done .rf-seg.is-filled {
+  background: var(--rf-sage);
+}
+
+.rf-card-notes {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.rf-note-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.rf-note-link {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: 100%;
+  display: block;
+  height: auto;
+  margin: 0;
+  border: none;
+  background: transparent;
+  padding: 0;
+  text-align: left !important;
+  justify-content: flex-start;
+  color: var(--rf-muted);
+  font-size: 12.5px;
+  line-height: 1.4;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rf-note-link:hover {
+  color: var(--rf-amber);
+  background: transparent;
+  text-decoration: underline;
+}
+
+.rf-note-link.is-note-done {
+  color: var(--rf-dim);
+  text-decoration: line-through;
+}
+
+.rf-note-foot {
+  justify-content: flex-end;
+}
+
+.rf-snooze-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  padding: 0 9px;
+  border-radius: 999px;
+  border: 1px solid var(--rf-border-strong);
+  background: transparent;
+  color: var(--rf-muted);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.rf-snooze-btn:hover {
+  border-color: var(--rf-amber);
+  color: var(--rf-amber);
+}
+
+.rf-snooze-btn.is-locked {
+  opacity: 0.85;
+  border-style: dashed;
+}
+
+.rf-sort-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.rf-sort-label {
+  font-size: 12px;
+  color: var(--rf-dim);
+}
+
+.rf-sort-select,
+.rf-sort-dir {
+  height: 26px;
+  padding: 0 8px;
+  border-radius: var(--rf-radius-sm);
+  border: 1px solid var(--rf-border);
+  background: var(--rf-card);
+  color: var(--rf-muted);
+  font-size: 12px;
+}
+
+.rf-sort-dir:hover {
+  border-color: var(--rf-amber);
+  color: var(--rf-amber);
+}
+
+/* --------------------------------------------------------------------------
+   Onboarding
+   -------------------------------------------------------------------------- */
+.rf-onboarding {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.rf-onboarding-card {
+  width: 100%;
+  max-width: 540px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 28px 26px 24px;
+  border-radius: 16px;
+  border: 1px solid var(--rf-border);
+  background: var(--rf-card);
+  box-shadow: var(--rf-shadow);
+  text-align: center;
+}
+
+.rf-onboarding-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: rgba(230, 162, 60, 0.14);
+  border: 1px solid rgba(230, 162, 60, 0.35);
+  color: var(--rf-amber);
+}
+
+.rf-onboarding-title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--rf-text);
+}
+
+.rf-onboarding-subtitle {
+  margin: 0;
+  font-size: 13px;
+  color: var(--rf-muted);
+  line-height: 1.5;
+}
+
+.rf-onboarding-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+  margin-top: 4px;
+  text-align: left;
+}
+
+.rf-onboarding-step {
+  padding: 10px;
+  border-radius: var(--rf-radius-sm);
+  border: 1px solid var(--rf-border);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.rf-onboarding-step-title {
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--rf-sand);
+  margin-bottom: 4px;
+}
+
+.rf-onboarding-step-desc {
+  font-size: 12px;
+  color: var(--rf-muted);
+  line-height: 1.45;
+}
+
+.rf-onboarding-btn {
+  margin-top: 4px;
+  min-height: 38px;
+  padding: 8px 20px;
+  border-radius: 999px;
+  border: none;
+  background: var(--rf-amber);
+  color: var(--rf-on-accent);
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: 0 6px 18px rgba(230, 162, 60, 0.25);
+  transition: filter 0.12s ease, transform 0.12s ease;
+}
+
+.rf-onboarding-btn:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+.rf-onboarding-note {
+  font-size: 11.5px;
+  color: var(--rf-dim);
+  line-height: 1.45;
+}
+
+/* --------------------------------------------------------------------------
+   Error state
+   -------------------------------------------------------------------------- */
+.rf-error {
+  align-items: center;
+  justify-content: center;
+}
+
+.rf-error-card {
+  max-width: 460px;
+  padding: 22px 24px;
+  border-radius: 14px;
+  border: 1px solid var(--rf-border);
+  border-left: 3px solid var(--rf-terracotta);
+  background: var(--rf-card);
+  text-align: center;
+}
+
+.rf-error-title {
+  margin: 0 0 8px;
+  font-size: 20px;
+  color: var(--rf-terracotta);
+}
+
+.rf-error-body {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--rf-muted);
+  line-height: 1.5;
+}
+
+/* --------------------------------------------------------------------------
+   Modals (AddTrack / WeeklyQueue / Confirm)
+   -------------------------------------------------------------------------- */
+.modal:has(.rf-weekly-modal),
+.modal:has(.rf-track-modal),
+.modal:has(.rf-bulk-modal),
+.modal:has(.rf-confirm-modal),
+.modal:has(.rf-pro-modal) {
+  border-radius: 14px;
+}
+
+.rf-weekly-modal,
+.rf-track-modal,
+.rf-bulk-modal,
+.rf-confirm-modal,
+.rf-pro-modal {
+  color: var(--rf-text);
+  font-family: var(--rf-font);
+  min-width: min(520px, 86vw);
+}
+
+/* --------------------------------------------------------------------------
+   Bulk add dialog ("+ Add items" — paste a syllabus line by line)
+   -------------------------------------------------------------------------- */
+.rf-bulk-modal {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.rf-bulk-modal h3 {
+  margin: 0;
+}
+
+.rf-bulk-desc {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--rf-muted);
+}
+
+.rf-bulk-input {
+  width: 100%;
+  min-height: 150px;
+  resize: vertical;
+  padding: 10px 12px;
+  border-radius: var(--rf-radius-sm);
+  border: 1px solid var(--rf-border-strong);
+  background: var(--rf-card);
+  color: var(--rf-text);
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.rf-bulk-input:focus {
+  outline: none;
+  border-color: var(--rf-amber);
+}
+
+.rf-bulk-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.rf-bulk-count {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--rf-amber);
+}
+
+.rf-bulk-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.rf-bulk-preview-item {
+  font-size: 12px;
+  color: var(--rf-text);
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rf-bulk-more {
+  font-size: 11.5px;
+  color: var(--rf-dim);
+}
+
+.rf-weekly-modal {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.rf-wm-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.rf-wm-title-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.rf-wm-title-wrap h2 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--rf-text);
+}
+
+.rf-wm-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 10px 12px;
+  border-radius: var(--rf-radius);
+  border: 1px solid var(--rf-border);
+  background: var(--rf-card);
+}
+
+.rf-wm-summary-text {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--rf-text);
+}
+
+.rf-wm-goal-text {
+  font-size: 12px;
+  color: var(--rf-muted);
+}
+
+.rf-wm-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  max-height: 52vh;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.rf-wm-card {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 11px 12px;
+  border-radius: var(--rf-radius);
+  border: 1px solid var(--rf-border);
+  background: var(--rf-card);
+}
+
+.rf-wm-card.is-current {
+  border-color: var(--rf-amber);
+  box-shadow: 0 0 0 1px rgba(230, 162, 60, 0.22);
+}
+
+.rf-wm-card.is-complete {
+  border-left: 3px solid var(--rf-sage);
+}
+
+.rf-wm-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.rf-wm-week-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.rf-wm-badge {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 9px;
+  border-radius: 999px;
+  background: var(--rf-amber);
+  color: var(--rf-on-accent);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.rf-wm-badge.is-done {
+  background: var(--rf-sage);
+}
+
+.rf-wm-week {
+  font-size: 13.5px;
+  color: var(--rf-text);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.rf-wm-now {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(230, 162, 60, 0.45);
+  background: rgba(230, 162, 60, 0.12);
+  color: var(--rf-amber);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.rf-wm-now.is-done {
+  border-color: rgba(109, 163, 127, 0.45);
+  background: rgba(109, 163, 127, 0.12);
+  color: var(--rf-sage);
+}
+
+.rf-wm-count {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--rf-muted);
+}
+
+.rf-wm-count.is-done {
+  color: var(--rf-sage);
+}
+
+.rf-wm-items {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.rf-wm-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--rf-text);
+  line-height: 1.4;
+  text-align: left;
+}
+
+.rf-wm-item.is-done {
+  color: var(--rf-muted);
+}
+
+/* r6: strike the weekly item text only so the ✓ / ○ status icon stays clean. */
+.rf-wm-item.is-done .rf-wm-text {
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+  text-decoration-color: currentColor;
+  text-decoration-skip-ink: none;
+}
+
+.rf-wm-icon {
+  flex: 0 0 auto;
+  width: 14px;
+  color: var(--rf-amber);
+}
+
+.rf-wm-item.is-done .rf-wm-icon {
+  color: var(--rf-sage);
+}
+
+.rf-wm-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  text-align: left;
+  word-break: break-word;
+}
+
+.rf-modal-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+
+.rf-weekly-modal .rf-modal-actions,
+.rf-track-modal .rf-modal-actions,
+.rf-confirm-modal .rf-modal-actions {
+  margin-top: 4px;
+}
+
+.rf-btn-primary,
+.rf-btn-ghost,
+.rf-btn-danger {
+  min-height: 32px;
+  padding: 6px 14px;
+  border-radius: var(--rf-radius-sm);
+  font-size: 13px;
+  font-weight: 600;
+  border: 1px solid var(--rf-border);
+  background: var(--rf-card);
+  color: var(--rf-text);
+}
+
+.rf-btn-primary {
+  border-color: var(--rf-amber);
+  background: var(--rf-amber);
+  color: var(--rf-on-accent);
+  font-weight: 700;
+}
+
+.rf-btn-primary:hover {
+  filter: brightness(1.08);
+}
+
+.rf-btn-ghost:hover {
+  border-color: var(--rf-border-strong);
+  background: var(--rf-card-hover);
+}
+
+.rf-btn-danger {
+  border-color: var(--rf-terracotta);
+  background: var(--rf-terracotta);
+  color: var(--rf-on-accent);
+  font-weight: 700;
+}
+
+.rf-btn-danger:hover {
+  filter: brightness(1.06);
+}
+
+.rf-btn-primary:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.rf-modal-text {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--rf-muted);
+  line-height: 1.5;
+}
+
+.rf-color-picker {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.rf-color-swatch {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  padding: 0;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12);
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.rf-color-swatch:hover {
+  transform: scale(1.1);
+}
+
+.rf-color-swatch.is-active {
+  border-color: var(--rf-text);
+  box-shadow: 0 0 0 2px var(--rf-amber);
+}
+
+/* --------------------------------------------------------------------------
+   Settings tab helpers (uses Obsidian theme text colors)
+   -------------------------------------------------------------------------- */
+.rf-set-heading {
+  margin: 1.6em 0 0.4em;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-normal, inherit);
+}
+
+.rf-set-note {
+  margin: 2px 0 8px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--text-muted, var(--rf-muted));
+}
+
+.rf-set-dim {
+  opacity: 0.75;
+  font-size: 11.5px;
+}
+
+/* Inline warning under Settings -> Review intervals (shown with .is-shown). */
+.rf-intervals-warn {
+  margin: -2px 0 10px;
+}
+
+/* TrackModal + Settings descriptions keep every intentional line break. */
+.rf-settings .setting-item-description {
+  white-space: pre-line;
+}
+
+/* Undo button that sits inside the Obsidian Notice after checking off a task. */
+.notice .rf-notice-undo-btn {
+  margin-left: 10px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--color-accent, #e6a23c);
+  background: transparent;
+  color: var(--color-accent, #e6a23c);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.notice .rf-notice-undo-btn:hover {
+  background: var(--color-accent, #e6a23c);
+  color: var(--background-primary, #141312);
+}
+
+.rf-set-locked {
+  border-left: 3px solid var(--text-faint, #6f685f);
+  padding-left: 8px;
+}
+
+.rf-set-version {
+  margin-top: -4px;
+  margin-bottom: 4px;
+  font-size: 11.5px;
+  letter-spacing: 0.02em;
+}
+
+.rf-license-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--background-modifier-border, #2e2a26);
+  font-size: 12.5px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.rf-license-status.is-pro {
+  border-color: #c9821e;
+  color: #c9821e;
+  background: rgba(230, 162, 60, 0.12);
+}
+
+/* --------------------------------------------------------------------------
+   Pro upgrade — settings plan card, modal, amber CTA (Warm Slate & Amber)
+   -------------------------------------------------------------------------- */
+.rf-plan-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 16px;
+  margin: 4px 0 10px;
+  border-radius: 12px;
+  border: 1px solid var(--background-modifier-border, #2e2a26);
+  border-left: 3px solid #c9821e;
+  background: var(--background-secondary, #1d1b19);
+  color: var(--text-normal, inherit);
+}
+
+.rf-plan-card.is-pro {
+  border-left-color: #6da37f;
+}
+
+.rf-plan-card-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.rf-plan-badge {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 8px;
+  border-radius: 999px;
+  border: 1px solid var(--background-modifier-border, #2e2a26);
+  background: var(--background-primary, #141312);
+  color: var(--text-muted, #a8a095);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.rf-plan-badge.is-pro {
+  border-color: rgba(230, 162, 60, 0.5);
+  background: rgba(230, 162, 60, 0.16);
+  color: #c9821e;
+}
+
+.rf-plan-title {
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--text-normal, inherit);
+}
+
+.rf-plan-desc {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--text-muted, #a8a095);
+}
+
+.rf-plan-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 2px;
+}
+
+.rf-plan-price {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2px;
+  font-size: 12px;
+  color: var(--text-faint, #6f685f);
+}
+
+.rf-plan-price.is-launch {
+  color: var(--text-muted, #a8a095);
+}
+
+.rf-plan-via {
+  font-size: 11.5px;
+  color: var(--text-faint, #6f685f);
+}
+
+/* Struck-through regular price shown while the launch special runs. */
+.rf-price-old {
+  text-decoration: line-through;
+  text-decoration-thickness: 1.5px;
+  color: var(--text-faint, #6f685f);
+  opacity: 0.9;
+  margin-left: 2px;
+}
+
+.rf-price-now {
+  font-weight: 700;
+  color: var(--rf-amber, #c9821e);
+}
+
+.rf-price-arrow,
+.rf-price-sep {
+  color: var(--text-faint, #6f685f);
+}
+
+.rf-price-until {
+  color: var(--text-faint, #6f685f);
+  font-weight: 500;
+}
+
+.rf-pro-cta {
+  min-height: 34px;
+  padding: 7px 16px;
+  border-radius: 8px;
+  border: 1px solid #c9821e;
+  background: linear-gradient(180deg, #e6a23c, #c9821e);
+  color: #141312;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  box-shadow: 0 2px 10px rgba(230, 162, 60, 0.22);
+  transition: filter 0.12s ease, transform 0.12s ease;
+}
+
+.rf-pro-cta:hover {
+  filter: brightness(1.07);
+  transform: translateY(-1px);
+}
+
+.rf-pro-modal {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.rf-pro-modal-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.rf-pro-modal-star {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: rgba(230, 162, 60, 0.16);
+  border: 1px solid rgba(230, 162, 60, 0.4);
+  color: var(--rf-amber);
+  font-size: 12px;
+}
+
+.rf-pro-modal-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--rf-text);
+}
+
+.rf-pro-modal-lead {
+  padding: 10px 12px;
+  border-radius: var(--rf-radius);
+  border: 1px solid var(--rf-border);
+  border-left: 3px solid var(--rf-amber);
+  background: var(--rf-card);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--rf-text);
+}
+
+.rf-pro-benefits {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.rf-pro-benefit {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--rf-text);
+}
+
+.rf-pro-benefit-check {
+  flex: 0 0 auto;
+  color: var(--rf-amber);
+  font-weight: 700;
+}
+
+.rf-pro-modal-price {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--rf-amber);
+}
+
+.rf-pro-modal-price .rf-price-old,
+.rf-pro-modal-price .rf-price-arrow,
+.rf-pro-modal-price .rf-price-sep,
+.rf-pro-modal-price .rf-price-until {
+  color: var(--rf-muted);
+  font-weight: 500;
+}
+
+.rf-pro-modal-price .rf-price-now {
+  color: var(--rf-amber);
+  font-weight: 700;
+}
+
+.rf-pro-modal-actions {
+  margin-top: 2px;
+}
+
+.rf-pro-modal-note {
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--rf-muted);
+}
+
+/* --------------------------------------------------------------------------
+   Track modal — folder / study-plan picker (v1.0.0)
+   -------------------------------------------------------------------------- */
+.rf-track-modal .setting-item {
+  flex-wrap: wrap;
+}
+
+.rf-track-modal .setting-item-info {
+  flex: 1 1 100%;
+}
+
+.rf-track-modal .setting-item-description {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  line-height: 1.55;
+}
+
+.rf-track-modal .setting-item-control {
+  flex: 1 1 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.rf-track-modal .setting-item-control input[type="text"],
+.rf-track-modal .setting-item-control textarea {
+  width: 100%;
+  font-family: inherit;
+}
+
+.rf-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.rf-picker-toggle {
+  align-self: flex-start;
+  min-height: 30px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px dashed var(--rf-border-strong);
+  background: transparent;
+  color: var(--rf-amber);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.12s ease, background 0.12s ease;
+}
+
+.rf-picker-toggle:hover {
+  border-color: var(--rf-amber);
+  background: rgba(230, 162, 60, 0.08);
+}
+
+.rf-picker-toggle.is-active {
+  border-style: solid;
+  border-color: var(--rf-amber);
+  background: rgba(230, 162, 60, 0.12);
+}
+
+.rf-picker-panel {
+  display: none;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+  border-radius: var(--rf-radius-sm);
+  border: 1px solid var(--rf-border);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.rf-picker-panel.is-open {
+  display: flex;
+}
+
+.theme-light .rf-picker-panel {
+  background: rgba(0, 0, 0, 0.02);
+}
+
+.rf-picker-filter {
+  width: 100%;
+  min-height: 30px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--rf-border);
+  background: var(--rf-card);
+  color: var(--rf-text);
+  font-family: inherit;
+  font-size: 12.5px;
+}
+
+.rf-picker-filter:focus {
+  border-color: var(--rf-amber);
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(230, 162, 60, 0.18);
+}
+
+.rf-picker-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-height: 180px;
+  overflow-y: auto;
+}
+
+.rf-picker-item {
+  display: block;
+  width: 100%;
+  padding: 5px 8px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--rf-text);
+  font-family: inherit;
+  font-size: 12px;
+  text-align: left !important;
+  justify-content: flex-start;
+  cursor: pointer;
+  word-break: break-all;
+}
+
+.rf-picker-item:hover {
+  background: var(--rf-card-hover);
+  border-color: var(--rf-border-strong);
+  color: var(--rf-sand);
+}
+
+.rf-picker-empty,
+.rf-picker-more {
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: var(--rf-muted);
+}
+
+.rf-picker-more {
+  color: var(--rf-dim);
+}
+
+.rf-track-warn {
+  display: none;
+  padding-left: 8px;
+  border-left: 2px solid var(--rf-terracotta);
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--rf-terracotta);
+}
+
+.rf-track-warn.is-shown {
+  display: block;
+}
+
+/* --------------------------------------------------------------------------
+   Onboarding — example folder button (v1.0.0)
+   -------------------------------------------------------------------------- */
+.rf-onboarding-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.rf-onboarding-example-btn {
+  min-height: 38px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--rf-border-strong);
+  background: transparent;
+  color: var(--rf-sand);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.12s ease, background 0.12s ease;
+}
+
+.rf-onboarding-example-btn:hover {
+  border-color: var(--rf-amber);
+  background: rgba(230, 162, 60, 0.1);
+}
+
+.rf-onboarding-example-hint {
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--rf-muted);
+}
+
+/* --------------------------------------------------------------------------
+   Responsive — narrow split panes & mobile (<= 720px)
+   -------------------------------------------------------------------------- */
+@media (max-width: 900px) {
+  .rf-main {
+    grid-template-columns: minmax(0, 1.2fr) minmax(250px, 1fr);
+    gap: 10px;
+  }
+
+  .rf-root {
+    padding: 10px 10px 12px;
+  }
+
+  .rf-brand-name {
+    display: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .rf-root {
+    padding: 8px 8px 12px;
+    gap: 8px;
+    overflow-y: auto;
+    height: auto;
+    min-height: 100%;
+  }
+
+  .rf-topbar {
+    gap: 8px;
+  }
+
+  .rf-top-actions {
+    margin-left: 0;
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .rf-main {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    flex: 0 0 auto;
+    min-height: 0;
+  }
+
+  .rf-cal-pane {
+    min-height: 0;
+  }
+
+  .rf-grid {
+    min-height: 0;
+  }
+
+  .rf-cell {
+    min-height: 54px;
+    padding: 3px 3px 2px;
+    border-radius: 7px;
+  }
+
+  .rf-entry {
+    font-size: 10.5px;
+    min-height: 14px;
+  }
+
+  .rf-side-pane {
+    overflow-y: visible;
+    max-height: none;
+  }
+
+  .rf-onboarding-steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rf-onboarding-card {
+    padding: 20px 16px 18px;
+  }
+
+  .rf-weekly-modal,
+  .rf-track-modal,
+  .rf-bulk-modal,
+  .rf-confirm-modal,
+  .rf-pro-modal {
+    min-width: min(92vw, 520px);
+  }
+
+  .rf-wm-groups {
+    max-height: none;
+  }
+}
+
+/* Reduced motion respect */
+@media (prefers-reduced-motion: reduce) {
+  .rf-root *,
+  .rf-weekly-modal *,
+  .rf-track-modal *,
+  .rf-bulk-modal *,
+  .rf-confirm-modal *,
+  .rf-pro-modal * {
+    transition: none !important;
+  }
+}
+
+/* ==========================================================================
+   ReviewFlow r4 — GLOBAL TYPOGRAPHY HIERARCHY (every screen, every modal)
+   대제목 20–22px / 700  ·  중제목 14.5–15px / 700  ·  소제목 13.5px / 600
+   본문 · 버튼 12.5–13px  ·  보조 설명 · 예시 11.5–12px muted
+   ========================================================================== */
+.rf-settings h2,
+.rf-track-modal h3,
+.rf-confirm-modal h3,
+.rf-bulk-modal h3 {
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.28;
+  letter-spacing: -0.015em;
+  margin: 0 0 14px;
+  color: var(--rf-text);
+}
+
+.rf-settings h2 {
+  margin-bottom: 4px;
+}
+
+.rf-onboarding-title,
+.rf-wm-title-wrap h2,
+.rf-pro-modal-title,
+.rf-month,
+.rf-error-title {
+  line-height: 1.28;
+  letter-spacing: -0.015em;
+}
+
+/* Right panel + settings section headings (중제목) */
+.rf-queue-label,
+.rf-cat-label.rf-queue-label,
+.rf-section-title {
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.005em;
+}
+
+.rf-queue-label {
+  color: var(--rf-text);
+}
+
+.rf-set-heading {
+  margin: 22px 0 6px;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.005em;
+}
+
+/* Setting row titles (과목 이름 / 폴더 / 진도 목록 노트 …) — 소제목 */
+.rf-settings .setting-item-name,
+.rf-track-modal .setting-item-name {
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+/* Helper descriptions, examples & meta — 11.5px muted, line breaks kept */
+.rf-settings .setting-item-description,
+.rf-track-modal .setting-item-description {
+  font-size: 11.5px;
+  line-height: 1.55;
+  white-space: pre-line;
+}
+
+.rf-set-note,
+.rf-bulk-desc,
+.rf-pro-modal-note,
+.rf-pro-modal-lead,
+.rf-onboarding-note,
+.rf-onboarding-example-hint,
+.rf-onboarding-step-desc,
+.rf-onboarding-subtitle,
+.rf-onboarding-title {
+  white-space: pre-line;
+}
+
+/* ==========================================================================
+   ReviewFlow r4 — REVIEWFLOW NOTES (.rf-note)
+   Applies ONLY to notes the plugin tags at runtime with the `.rf-note` class
+   (notes inside a tracked subject folder or linked as a subject's plan note —
+   no cssclasses frontmatter is ever written):
+   H1 대제목 > H2 중제목 > H3 소제목 > body. Covers Reading view
+   (.markdown-preview-view.rf-note), rendered markdown (.markdown-rendered.rf-note)
+   and Live Preview / editing (.markdown-source-view.rf-note). Unrelated notes
+   in the vault are never touched.
+   ========================================================================== */
+.rf-note {
+  --rf-note-divider: var(--background-modifier-border, rgba(128, 128, 128, 0.30));
+  --rf-note-callout-border: rgba(230, 162, 60, 0.38);
+}
+
+.theme-light .rf-note {
+  --rf-note-divider: var(--background-modifier-border, rgba(0, 0, 0, 0.16));
+  --rf-note-callout-border: rgba(201, 130, 30, 0.45);
+}
+
+/* Obsidian heading variables (drive both Reading view and Live Preview) */
+.markdown-preview-view.rf-note,
+.markdown-rendered.rf-note,
+.markdown-source-view.rf-note {
+  --h1-size: 1.9em;
+  --h1-weight: 700;
+  --h1-line-height: 1.25;
+  --h2-size: 1.32em;
+  --h2-weight: 650;
+  --h2-line-height: 1.35;
+  --h3-size: 1.08em;
+  --h3-weight: 600;
+  --h3-line-height: 1.4;
+}
+
+/* Inline filename title: still clickable to rename, but toned down so it
+ * never competes with the two-line header (📅 date / 📘 title). */
+.rf-note .inline-title {
+  font-size: 0.74em;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--text-muted);
+  opacity: 0.55;
+  letter-spacing: 0.01em;
+  margin-bottom: 0.2em;
+}
+
+/* H1 대제목 */
+.markdown-preview-view.rf-note h1,
+.markdown-rendered.rf-note h1,
+.markdown-source-view.rf-note .HyperMD-header-1,
+.markdown-source-view.rf-note .cm-line.HyperMD-header-1 {
+  font-size: 1.9em;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  margin: 0.2em 0 0.5em;
+}
+
+/* H2 중제목 */
+.markdown-preview-view.rf-note h2,
+.markdown-rendered.rf-note h2,
+.markdown-source-view.rf-note .HyperMD-header-2,
+.markdown-source-view.rf-note .cm-line.HyperMD-header-2 {
+  font-size: 1.32em;
+  font-weight: 650;
+  line-height: 1.35;
+  margin: 1.25em 0 0.55em;
+}
+
+/* H3 소제목 */
+.markdown-preview-view.rf-note h3,
+.markdown-rendered.rf-note h3,
+.markdown-source-view.rf-note .HyperMD-header-3,
+.markdown-source-view.rf-note .cm-line.HyperMD-header-3 {
+  font-size: 1.08em;
+  font-weight: 600;
+  line-height: 1.4;
+  margin: 1.0em 0 0.4em;
+  color: var(--text-muted);
+}
+
+/* Body / checklist */
+.markdown-preview-view.rf-note,
+.markdown-rendered.rf-note,
+.markdown-source-view.rf-note .cm-content {
+  font-size: 0.98em;
+  line-height: 1.65;
+}
+
+.markdown-preview-view.rf-note p,
+.markdown-preview-view.rf-note li,
+.markdown-rendered.rf-note p,
+.markdown-rendered.rf-note li {
+  line-height: 1.65;
+}
+
+/* Horizontal divider --- (subtle neutral gray, comfortable margin) */
+.markdown-preview-view.rf-note hr,
+.markdown-rendered.rf-note hr {
+  margin: 1.15em 0;
+  border: none;
+  border-top: 1px solid var(--rf-note-divider);
+}
+
+.markdown-source-view.rf-note .hr,
+.markdown-source-view.rf-note .cm-line.hr {
+  margin: 1.3em 0;
+  padding: 0;
+}
+
+.markdown-source-view.rf-note .hr hr,
+.markdown-source-view.rf-note .cm-line.hr hr {
+  border-color: var(--rf-note-divider);
+}
+
+/* Info callout > [!info] */
+.rf-note .callout[data-callout="info"] {
+  padding: 12px 14px;
+  border-radius: 10px;
+  line-height: 1.6;
+  margin-bottom: 1.1em;
+  border-left-color: var(--rf-note-callout-border);
+  background-color: rgba(230, 162, 60, 0.08);
+}
+
+.rf-note .callout[data-callout="info"] .callout-content,
+.rf-note .callout[data-callout="info"] .callout-content p {
+  line-height: 1.6;
+  margin: 0.2em 0;
+}
+
+/* ==========================================================================
+   ReviewFlow r4 — MODAL SPACING POLISH (subject modal, bulk-add dialog)
+   Generous breathing room between description, fields, preview and buttons.
+   ========================================================================== */
+.rf-bulk-modal {
+  gap: 14px;
+}
+
+.rf-bulk-desc {
+  line-height: 1.55;
+}
+
+.rf-bulk-meta {
+  gap: 8px;
+  padding: 2px 0;
+}
+
+.rf-bulk-modal .rf-modal-actions {
+  margin-top: 4px;
+}
+
+.rf-track-modal h3,
+.rf-confirm-modal h3 {
+  margin-bottom: 16px;
+}
+
+.rf-track-modal .setting-item {
+  padding: 12px 0;
+}
+
+.rf-track-modal .setting-item + .setting-item {
+  border-top: 1px solid var(--rf-border);
+}
+
+/* Subject without a plan note yet: calm empty row + the + 진도 추가 pill */
+.rf-queue-none {
+  padding: 8px 10px;
+  border-radius: var(--rf-radius-sm);
+  border: 1px dashed var(--rf-border);
+  line-height: 1.5;
+}
+
+.rf-queue-head {
+  flex-wrap: wrap;
+  row-gap: 6px;
+}
+
+.rf-queue-link.rf-bulk-add-btn {
+  padding: 3px 10px;
+  line-height: 1.45;
+}
+
+/* ==========================================================================
+   ReviewFlow r5 — persistent undo button, working lock rows, language picker
+   ========================================================================== */
+
+/* Persistent ↩ 되돌리기 button in the calendar header (next to 오늘부터 복습) */
+.rf-top-btn.rf-undo-btn {
+  border-color: var(--rf-border-strong);
+  background: var(--rf-card);
+  color: var(--rf-text);
+  white-space: nowrap;
+}
+
+.rf-top-btn.rf-undo-btn:hover {
+  border-color: var(--rf-amber);
+  background: var(--rf-card-hover);
+  color: var(--rf-amber);
+}
+
+.rf-top-btn.rf-undo-btn.is-empty,
+.rf-top-btn.rf-undo-btn:disabled {
+  border-color: var(--rf-border);
+  background: transparent;
+  color: var(--rf-dim);
+  opacity: 0.55;
+  cursor: default;
+  pointer-events: none;
+}
+
+/* Locked rows / chips that open the upgrade checkout modal */
+.rf-pro-clickable {
+  cursor: pointer;
+}
+
+button.rf-queue-trial,
+button.rf-pro-hint-btn {
+  appearance: none;
+  width: 100%;
+  border-left: none;
+  border-right: none;
+  border-bottom: none;
+  border-radius: 0;
+  background: transparent;
+  font-family: inherit;
+  text-align: left;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+button.rf-queue-trial {
+  border-top: none;
+  padding-top: 0;
+}
+
+button.rf-pro-hint-btn {
+  color: var(--rf-dim);
+  padding-top: 6px;
+}
+
+button.rf-pro-hint-btn:hover,
+button.rf-queue-trial:hover {
+  color: var(--rf-amber);
+}
+
+.rf-set-row-locked {
+  cursor: pointer;
+}
+
+.rf-set-row-locked:hover .setting-item-name,
+.rf-pro-clickable.rf-set-locked:hover {
+  color: var(--rf-amber);
+}
+
+.rf-pro-lock-btn {
+  flex: 0 0 auto;
+  height: 24px;
+  padding: 0 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(230, 162, 60, 0.55);
+  background: linear-gradient(180deg, rgba(230, 162, 60, 0.24), rgba(230, 162, 60, 0.12));
+  color: var(--rf-sand);
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+
+.rf-pro-lock-btn:hover {
+  background: var(--rf-amber);
+  border-color: var(--rf-amber);
+  color: var(--rf-on-accent);
+}
+
+/* First-run language selection popup */
+.rf-lang-modal {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.rf-lang-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.28;
+  color: var(--rf-text);
+}
+
+.rf-lang-desc {
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--rf-muted);
+  white-space: pre-line;
+}
+
+.rf-lang-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.rf-lang-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 14px;
+  border-radius: var(--rf-radius-sm);
+  border: 1px solid var(--rf-border);
+  background: var(--rf-card);
+  color: var(--rf-text);
+  font-family: inherit;
+  cursor: pointer;
+  transition: border-color 0.12s ease, background 0.12s ease;
+}
+
+.rf-lang-option:hover {
+  border-color: var(--rf-border-strong);
+  background: var(--rf-card-hover);
+}
+
+.rf-lang-option.is-selected {
+  border-color: var(--rf-amber);
+  background: rgba(230, 162, 60, 0.14);
+}
+
+.rf-lang-name {
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+}
+
+.rf-lang-currency {
+  flex: 0 0 auto;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--rf-muted);
+  white-space: nowrap;
+}
+
+.rf-lang-option.is-selected .rf-lang-currency {
+  color: var(--rf-amber);
+}
+
+.rf-lang-actions {
+  margin-top: 4px;
+}
+
+.rf-price-cur {
+  color: var(--rf-muted);
+  font-weight: 600;
+}
