@@ -1,6 +1,6 @@
 # ReviewFlow
 
-**HyoLabs · v1.0.0 · Obsidian community plugin (desktop + mobile)**
+**HyoLabs · v1.0.1 · Obsidian community plugin (desktop + mobile)**
 
 날짜가 있는 노트를 위한 차분한 **간격 반복 캘린더**입니다.
 `1 · 3 · 7 · 15 · 30`일 주기로 복습이 달력과 카드로 다시 나타나고, 체크 한 번으로 원본 노트의 속성(`review_done`, `review_snooze`)만 조심스럽게 기록합니다. 외부 서버도, 계정도, npm 의존성도 없습니다. 모든 것이 로컬 보관함 안에서 동작합니다.
@@ -209,6 +209,7 @@ Settings → **Report a bug / Send feedback** opens a pre-filled email to `hyola
 - **Packaging r8**: `hyolabs-reviewflow-v1.0.0-r8.zip` (same six files inside `reviewflow/`: `manifest.json`, `main.js`, `styles.css`, `versions.json`, `README.md`, `LICENSE`). `hyolabs-reviewflow-v1.0.0-r7.zip` and all earlier zips stay untouched as history.
 
 - **1.0.0 r9 (Korean checkout goes live on Latpeed · `fundingUrl` removed)** — ① `BUY_URL_KO` now points to the live Latpeed Korean product **`https://www.latpeed.com/products/6ReU5`** (`buyUrlForLang("ko")` → Latpeed); `BUY_URL_GLOBAL` stays on Gumroad `https://hyolabs.gumroad.com/l/reviewflow-pro` for `en` / `es` / `ja` / `zh-CN` / `zh-TW`. Korean buyers pay `₩9,900` (regular `₩14,900` from 2027-02-01) on Latpeed and receive the license key 1:1 by email from `hyolabs.official@outlook.com` within 24 hours; global buyers get the key automatically right after Gumroad checkout. ② **`manifest.json` `fundingUrl` removed** — Obsidian's community-store rules reserve `fundingUrl` for donations/support; a paid checkout link there is a rejection reason. `version` stays `1.0.0`, `authorUrl` stays `https://hyolabs.github.io/reviewflow/`. ③ README / LICENSE_INTEGRATION / RELEASE_CHECKLIST updated to describe both stores. `version` stays `1.0.0`; no other behaviour changed.
+- **1.0.1 (community directory review fix)** — ① the repository now includes the plugin source (`main.js`, `styles.css`) as required by the Obsidian community directory; ② version bumped to `1.0.1` in `manifest.json`, `versions.json`, and `PLUGIN_VERSION` so the directory scans a fresh release; no behaviour changed.
 - **Packaging r9**: `hyolabs-reviewflow-v1.0.0-r9.zip` (same six files inside `reviewflow/`: `manifest.json`, `main.js`, `styles.css`, `versions.json`, `README.md`, `LICENSE`). `hyolabs-reviewflow-v1.0.0-r8.zip` and all earlier zips stay untouched as history.
 
 ---

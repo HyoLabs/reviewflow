@@ -1,5 +1,5 @@
 /*
- * ReviewFlow v1.0.0 - Fixed-interval spaced repetition calendar for Obsidian
+ * ReviewFlow v1.0.1 - Fixed-interval spaced repetition calendar for Obsidian
  * Brand: HyoLabs
  * License: MIT
  *
@@ -20,7 +20,7 @@ const {
 } = require("obsidian");
 
 const VIEW_TYPE_REVIEWFLOW = "reviewflow-calendar";
-const PLUGIN_VERSION = "1.0.0";
+const PLUGIN_VERSION = "1.0.1";
 const SCHEMA_VERSION = 2;
 
 /* ------------------------------------------------------------------ */
