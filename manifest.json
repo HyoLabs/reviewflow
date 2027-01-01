@@ -1,0 +1,10 @@
+{
+  "id": "reviewflow",
+  "name": "ReviewFlow",
+  "version": "1.0.0",
+  "minAppVersion": "1.4.0",
+  "description": "Local-first spaced repetition calendar (1, 3, 7, 15, 30 days) with warm-slate cards, a study plan, and a 6-language interface.",
+  "author": "HyoLabs",
+  "authorUrl": "https://hyolabs.github.io/reviewflow/",
+  "isDesktopOnly": false
+}

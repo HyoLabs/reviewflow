@@ -115,6 +115,7 @@
     .price-tag { display: flex; align-items: baseline; gap: 10px; }
     .price-num { font-size: 36px; font-weight: 800; letter-spacing: -0.03em; }
     .price-old { font-size: 15px; color: var(--dim); text-decoration: line-through; }
+    .price-cur { font-size: 14px; color: var(--muted); font-weight: 600; }
     .price-note { font-size: 12.5px; color: var(--amber-soft); font-weight: 600; }
     ul.feat { list-style: none; display: flex; flex-direction: column; gap: 9px; font-size: 14px; }
     ul.feat li { display: flex; gap: 9px; align-items: flex-start; }
@@ -139,12 +140,17 @@
 
     [data-lang] { display: none !important; }
     body.lang-ko span[data-lang="ko"], body.lang-en span[data-lang="en"] { display: inline !important; }
+    body.lang-ko a[data-lang="ko"], body.lang-en a[data-lang="en"] { display: inline-flex !important; }
     body.lang-ko div[data-lang="ko"], body.lang-en div[data-lang="en"],
     body.lang-ko p[data-lang="ko"], body.lang-en p[data-lang="en"],
     body.lang-ko h1[data-lang="ko"], body.lang-en h1[data-lang="en"],
     body.lang-ko h2[data-lang="ko"], body.lang-en h2[data-lang="en"],
     body.lang-ko h3[data-lang="ko"], body.lang-en h3[data-lang="en"] { display: block !important; }
     body.lang-ko ul[data-lang="ko"], body.lang-en ul[data-lang="en"] { display: flex !important; }
+
+    .pay-alt { font-size: 12px; color: var(--dim); text-align: center; margin-top: 2px; }
+    .pay-alt a { color: var(--muted); text-decoration: underline; text-underline-offset: 2px; }
+    .pay-alt a:hover { color: var(--text); }
 
     @media (max-width: 780px) {
       .grid-3, .grid-2, .steps { grid-template-columns: 1fr; }
@@ -189,8 +195,8 @@
       </p>
       <div class="hero-cta">
         <a class="btn btn-primary" href="#pricing">
-          <span data-lang="ko">얼리버드 $7 평생권 (~2027.01.31)</span>
-          <span data-lang="en">Early-Bird $7 Lifetime (~Jan 31, 2027)</span>
+          <span data-lang="ko">출시 특가 ₩9,900 평생권 (~2027.01.31)</span>
+          <span data-lang="en">Launch price US$10 Lifetime (~Jan 31, 2027)</span>
         </a>
         <a class="btn" href="#features">
           <span data-lang="ko">핵심 기능 보기</span>
@@ -198,8 +204,8 @@
         </a>
       </div>
       <div class="hero-meta">
-        <span data-lang="ko">구독 없음 · 오프라인 로컬 저장 · 한국어 / English / 日本語 / 简体中文 / 繁體中文</span>
-        <span data-lang="en">No subscription · Local-first privacy · KO / EN / JA / ZH-CN / ZH-TW</span>
+        <span data-lang="ko">구독 없음 · 오프라인 로컬 저장 · 6개 언어: 한국어 / English / Español / 日本語 / 简体中文 / 繁體中文</span>
+        <span data-lang="en">No subscription · Local-first privacy · 6 languages: English / 한국어 / Español / 日本語 / 简体中文 / 繁體中文</span>
       </div>
       <div class="preview">
         <img src="preview.png" alt="ReviewFlow Warm Slate & Amber UI Preview" />
@@ -239,14 +245,15 @@
     <section id="pricing">
       <h2 data-lang="ko">심플한 가격, 평생 소장</h2>
       <h2 data-lang="en">Simple one-time pricing. Yours forever.</h2>
-      <p class="sec-sub" data-lang="ko">무료판은 기간 제한 없이 계속 쓸 수 있어요 (최근 14일 복습 기록만 표시). 더 필요할 때 한 번만 결제하세요!</p>
-      <p class="sec-sub" data-lang="en">Free stays free forever (shows your most recent 14 days of reviews). Upgrade once whenever you need more.</p>
+      <p class="sec-sub" data-lang="ko">무료 플랜은 과목 1개 · 최근 14일 복습 기록 · 진도 목록 첫 3개까지 쓸 수 있어요.<br/>Pro로 업그레이드하면 과목 무제한 · 전체 복습 기록 · 진도 목록 무제한 · 주차별 보기 · 실시간 할 일 체크리스트를 모두 쓸 수 있어요.</p>
+      <p class="sec-sub" data-lang="en">The Free plan includes 1 subject, the last 14 days of review history, and the first 3 study plan items.<br/>Upgrade to Pro for unlimited subjects, full review history, unlimited study plan, the weekly progress view, and the live task checklist.</p>
       <div class="grid-2">
         <div class="price-card">
           <div>
             <h3>Free</h3>
             <div class="price-tag">
-              <span class="price-num">₩0</span>
+              <span class="price-num" data-lang="ko">₩0</span>
+              <span class="price-num" data-lang="en">US$0</span>
             </div>
             <p style="font-size:13px;color:var(--muted)" data-lang="ko">핵심 복습 캘린더 찍먹용</p>
             <p style="font-size:13px;color:var(--muted)" data-lang="en">Try the core calendar workflow</p>
@@ -255,7 +262,7 @@
             <li>고정 주기 복습 캘린더 (1·3·7·15·30일 커스텀)</li>
             <li>과목 트랙 1개 + 최근 14일 복습 표시</li>
             <li>진도 큐 상위 3개 체험</li>
-            <li>밀린 복습 1건씩 이동 · 5개 언어 · 모바일</li>
+            <li>밀린 복습 1건씩 이동 · 6개 언어 (한국어·English·Español·日本語·简体中文·繁體中文) · 모바일</li>
             <li class="off">과목 무제한 · 기간 제한 해제</li>
             <li class="off">주별 현황 팝업 · 실시간 미완료 양방향 체크</li>
             <li class="off">제목 자동 형광펜 · 일괄 이동/정렬</li>
@@ -264,7 +271,7 @@
             <li>Fixed-interval calendar (custom 1·3·7·15·30 days)</li>
             <li>1 subject track + recent 14-day window</li>
             <li>First 3 Study Queue items</li>
-            <li>1-by-1 snooze · 5 languages · Mobile ready</li>
+            <li>1-by-1 snooze · 6 languages (incl. Español) · Mobile ready</li>
             <li class="off">Unlimited subjects & full history</li>
             <li class="off">Weekly progress modal & 2-way task sync</li>
             <li class="off">Auto-highlighted headings & bulk sort/move</li>
@@ -279,13 +286,16 @@
           <div>
             <h3>ReviewFlow Pro</h3>
             <div class="price-tag">
-              <span class="price-num">$7</span>
-              <span class="price-old">$12</span>
+              <span class="price-old" data-lang="ko">₩14,900</span>
+              <span class="price-num" data-lang="ko">₩9,900</span>
+              <span class="price-old" data-lang="en">US$15</span>
+              <span class="price-num" data-lang="en">US$10</span>
+              <span class="price-cur" data-lang="en">(USD)</span>
             </div>
-            <div class="price-note" data-lang="ko">런칭 얼리버드 (~2027.01.31까지) · Gumroad 일회성 평생 라이선스 · 결제 즉시 라이선스 키 자동 발급</div>
-            <div class="price-note" data-lang="en">Launch early-bird (until Jan 31, 2027) · One-time lifetime license on Gumroad · Instant automatic license key delivery</div>
-            <p style="font-size:12.5px;color:var(--muted);margin-top:8px;" data-lang="ko">한국 결제(Latpeed) 얼리버드 ₩9,900 / 정가 ₩14,900 — 승인 심사 중이라 곧 연결됩니다. 그동안 Gumroad에서 $7로 바로 구매할 수 있어요.</p>
-            <p style="font-size:12.5px;color:var(--muted);margin-top:8px;" data-lang="en">Korean checkout via Latpeed (₩9,900 early-bird / ₩14,900 regular) is under approval and will be linked shortly. Until then, buy instantly on Gumroad for $7.</p>
+            <div class="price-note" data-lang="ko">출시 특가 (~2027.01.31까지) · 2027.02.01부터 정가 ₩14,900 · 일회성 평생 라이선스 · 래피드 결제 후 24시간 내 라이선스 키 1:1 발송</div>
+            <div class="price-note" data-lang="en">Launch special (until Jan 31, 2027) · regular US$15 (USD) from Feb 1, 2027 · One-time lifetime license · Instant automatic license key delivery</div>
+            <p style="font-size:12.5px;color:var(--muted);margin-top:8px;" data-lang="ko">한국어 결제는 래피드에서 ₩9,900 (출시 특가) / ₩14,900 (정가)으로 진행해요. 결제 후 24시간 내에 라이선스 키를 hyolabs.official@outlook.com에서 1:1 이메일로 보내드려요.</p>
+            <p style="font-size:12.5px;color:var(--muted);margin-top:8px;" data-lang="en">Korean-language checkout is on Latpeed (₩9,900 launch / ₩14,900 regular) with the license key sent 1:1 by email within 24 hours. English and other languages check out on Gumroad for US$10 (USD) with an instant automatic key.</p>
           </div>
           <ul class="feat" data-lang="ko">
             <li>무료판의 모든 기능 포함</li>
@@ -293,7 +303,7 @@
             <li>복습 기록 기간 제한 완전 해제</li>
             <li>진도 큐 무제한 + 주별 현황 팝업 (공부 N주차)</li>
             <li>실시간 미완료 할 일 원본 노트 양방향 체크</li>
-            <li>제목 자동 형광펜 (Highlightr 호환 + 색상 설정)</li>
+            <li>제목 자동 형광펜 (옵시디언 기본 지원 · 색상 설정)</li>
             <li>밀린 복습 일괄 오늘로 + 5종 정렬</li>
           </ul>
           <ul class="feat" data-lang="en">
@@ -302,16 +312,19 @@
             <li>Full unlimited review history</li>
             <li>Unlimited Study Queue + Weekly Progress modal</li>
             <li>Live 2-way pending task sync to original notes</li>
-            <li>Auto-highlighted headings (Highlightr compatible)</li>
+            <li>Auto-highlighted headings (works natively in Obsidian · color settings)</li>
             <li>Bulk Move All to Today + 5-way sorting</li>
           </ul>
-          <!-- Live Gumroad checkout. Korean Latpeed checkout is under approval — add its URL once live; do not invent one. -->
-          <a class="btn btn-primary" href="https://hyolabs.gumroad.com/l/reviewflow-pro" target="_blank" rel="noopener">
-            <span data-lang="ko">Gumroad에서 구매 — $7 (즉시 키 발급)</span>
-            <span data-lang="en">Buy on Gumroad — $7 (Instant Key Delivery)</span>
+          <!-- Korean checkout: Latpeed (KRW, license key 1:1 by email within 24 h). English / other languages: Gumroad (USD, instant automatic key). -->
+          <a class="btn btn-primary" data-lang="ko" href="https://www.latpeed.com/products/6ReU5" target="_blank" rel="noopener">
+            래피드에서 구매 — ₩9,900 (24시간 내 키 발송)
           </a>
-          <p style="font-size:12px;color:var(--dim);text-align:center;" data-lang="ko">한국 Latpeed 결제(₩9,900 얼리버드)는 승인 심사 중이라 곧 이 버튼이 연결됩니다.</p>
-          <p style="font-size:12px;color:var(--dim);text-align:center;" data-lang="en">Korean Latpeed checkout (₩9,900 early-bird) is under approval and will be linked here shortly.</p>
+          <a class="btn btn-primary" data-lang="en" href="https://hyolabs.gumroad.com/l/reviewflow-pro" target="_blank" rel="noopener">
+            Buy on Gumroad — US$10 (Instant Key Delivery)
+          </a>
+          <p class="pay-alt" data-lang="ko">해외 카드·즉시 자동 발급: <a href="https://hyolabs.gumroad.com/l/reviewflow-pro" target="_blank" rel="noopener">Gumroad</a></p>
+          <p style="font-size:12px;color:var(--dim);text-align:center;" data-lang="ko">한국어 결제(래피드)는 결제 후 24시간 내 라이선스 키 1:1 이메일 발송 · 해외 결제(Gumroad)는 결제 직후 자동 발급</p>
+          <p style="font-size:12px;color:var(--dim);text-align:center;" data-lang="en">License key delivered automatically right after Gumroad checkout. Korean-language checkout is on Latpeed (₩9,900; key by email within 24 hours).</p>
         </div>
       </div>
       <p style="margin-top:18px;text-align:center;font-size:12.5px;color:var(--dim);line-height:1.6;" data-lang="ko">
@@ -327,8 +340,8 @@
     <section id="install">
       <h2 data-lang="ko">30초 설치 &amp; 자동 키 발급</h2>
       <h2 data-lang="en">Install in 30 seconds</h2>
-      <p class="sec-sub" data-lang="ko">Gumroad 결제 즉시 이메일로 라이선스 키가 자동 발송됩니다. (한국 Latpeed 결제는 승인 후 연결 예정)</p>
-      <p class="sec-sub" data-lang="en">License keys are delivered automatically right after Gumroad checkout. (Korean Latpeed checkout will be linked after approval.)</p>
+      <p class="sec-sub" data-lang="ko">한국어 결제(래피드)는 결제 후 24시간 내 이메일로 라이선스 키를 1:1 발송하고, 해외 결제(Gumroad)는 결제 즉시 이메일로 자동 발송됩니다.</p>
+      <p class="sec-sub" data-lang="en">Korean-language checkout (Latpeed) delivers the license key 1:1 by email within 24 hours; Gumroad checkout delivers it automatically right after payment.</p>
       <div class="steps">
         <div class="card">
           <div class="step-num">1</div>
@@ -348,8 +361,8 @@
           <div class="step-num">3</div>
           <h3 data-lang="ko">Pro 키 입력</h3>
           <h3 data-lang="en">Activate Pro Key</h3>
-          <p data-lang="ko">Gumroad 영수증 이메일로 받은 XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX 형식의 키를 설정 화면에 붙여 넣고 활성화를 누르면 모든 Pro 기능이 즉시 열려요.</p>
-          <p data-lang="en">Paste the XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX license key from your Gumroad receipt email in Settings and click Activate to unlock every Pro feature instantly.</p>
+          <p data-lang="ko">결제 후 이메일로 받은 XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX 형식의 키를 설정 화면에 붙여 넣고 활성화를 누르면 모든 Pro 기능이 즉시 열려요.</p>
+          <p data-lang="en">Paste the XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX license key from your receipt email in Settings and click Activate to unlock every Pro feature instantly.</p>
         </div>
       </div>
     </section>
